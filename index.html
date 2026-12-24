@@ -252,7 +252,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
   <div class="wrap">
     <div class="sec-head"><h2>Projects</h2><p>8 sheets</p></div>
     <ol class="index">
-      <li><a href="#fyp"><span class="no">PRJ-01</span><span class="t">AI-Powered Assistive Feeder Robot</span><span class="k">In progress · CAD · Speech</span><span class="y">2026</span></a></li>
+      <li><a href="#fyp"><span class="no">PRJ-01</span><span class="t">S.A.N.A.D: AI-Powered Assistive Feeder Robot</span><span class="k">Robotics · CAD · Speech</span><span class="y">2026</span></a></li>
       <li><a href="#furuta"><span class="no">PRJ-02</span><span class="t">Furuta Pendulum: Swing-Up &amp; LQR</span><span class="k">Nonlinear control</span><span class="y">2025</span></a></li>
       <li><a href="#rover"><span class="no">PRJ-03</span><span class="t">Autonomous Garbage-Collecting Rover</span><span class="k">Vision · Fuzzy · Gestures</span><span class="y">2025</span></a></li>
       <li><a href="#ecg"><span class="no">PRJ-04</span><span class="t">Hypoglycemia Detection from ECG</span><span class="k">Deep learning</span><span class="y">2025</span></a></li>
@@ -267,36 +267,48 @@ figcaption b { color: var(--ink); font-weight: 500; }
   <article class="sheet wrap" id="fyp">
     <header class="sheet-head">
       <span class="sheet-no">PRJ-01</span>
-      <h3>AI-Powered Assistive Feeder Robot</h3>
-      <p class="meta">Final Year Project · Work in progress<br>Team · Expected Dec 2026</p>
+      <h3>S.A.N.A.D: AI-Powered Assistive Feeder Robot</h3>
+      <p class="meta">Final Year Project<br>3 people · Completed Dec 2026</p>
     </header>
     <div class="sheet-body">
       <div>
-        <p class="lede">Work in progress: a 3D-printable robotic arm that will feed people with limited upper-limb mobility. The user speaks a command, a depth camera finds the soft fruit, and the arm plans its way there.</p>
+        <p class="lede">S.A.N.A.D (Smart Assistive Navigating Arm for Dining) is a 3D-printed, five-joint arm that feeds soft fruit to people with limited upper-limb mobility. The user speaks a command, a depth camera finds the fruit and the user's mouth, and the arm plans its way between them.</p>
         <p class="label">What I did</p>
         <ul class="did">
-          <li>Designed the spring-loaded, two-part end effector in SolidWorks for 3D printing, building in an FSR 402 force-reading mechanism.</li>
-          <li>Responsible for actuation and sensing: ESP32 control of the MG996R and SG90 servos and the FSR 402 force readings.</li>
+          <li>Designed the two-part sliding-fork end effector in SolidWorks for 3D printing: a square tang slides in the housing and presses an FSR 402, which records the force of each stab.</li>
+          <li>Revised the housing after the first print, when a step in the bore kept the fork from pressing the sensor properly.</li>
+          <li>Responsible for actuation and sensing: ESP32 control of the five MG996R and SG90 servos and the FSR 402 force readings.</li>
           <li>Built the speech-control pipeline: WhisperX turns speech into text, and regular expressions pull out the robot command.</li>
-          <li>Developed the depth-camera soft-fruit detection with the team, passing target coordinates to ROS 2 MoveIt 2 for motion planning.</li>
+          <li>Developed the fruit detection with the team, pairing a YOLOv8 model with the depth camera to pass 3D target coordinates to ROS 2 MoveIt 2.</li>
         </ul>
-        <div class="stack"><span class="chip">SolidWorks</span><span class="chip">WhisperX</span><span class="chip">Regex</span><span class="chip">Depth camera</span><span class="chip">ROS 2 · MoveIt 2</span><span class="chip">ESP32</span></div>
+        <p class="label">Key numbers</p>
+        <table class="specs">
+          <tr><th>Successful feeding attempts</th><td><b>≈ 80%</b> of 20–25 team trials</td></tr>
+          <tr><th>Prototype cost</th><td>≈ $400</td></tr>
+          <tr><th>Mass</th><td>1.1 kg</td></tr>
+          <tr><th>Reach (CAD)</th><td>≈ 416 mm</td></tr>
+          <tr><th>Target foods</th><td>Banana, strawberry</td></tr>
+        </table>
+        <p class="note">Main limit: the low-cost servos give no position feedback, so repeatability suffers. The fork stabs to a fixed depth for now; the recorded force data is the basis for force-based control next. Supervised prototype only.</p>
+        <div class="stack"><span class="chip">SolidWorks</span><span class="chip">WhisperX</span><span class="chip">Regex</span><span class="chip">YOLOv8</span><span class="chip">Depth camera</span><span class="chip">ROS 2 · MoveIt 2</span><span class="chip">ESP32</span></div>
       </div>
-      <div class="media">
-        <div class="pipe" role="figure" aria-label="Feeder robot pipeline showing which stages Khalid built">
+      <div class="media two">
+        <figure class="span2"><a href="media/sanad-poster.jpg" aria-label="Open the project poster full size"><div class="frame"><img src="media/sanad-poster.jpg" width="879" height="1171" style="width:100%;height:auto" alt="S.A.N.A.D project poster: architecture, specifications, vision, motion planning, results and exploded view of the feeder arm"></div></a><figcaption><b>Project poster</b> · Capstone Design Project II, Fall 2026. Select to open full size.</figcaption></figure>
+        <figure><div class="frame"><img src="media/sanad-prototype.jpg" loading="lazy" alt="Assembled prototype: electronics cover, red five-joint arm with fork, and depth camera on a stand" style="width:100%;aspect-ratio:4/3;object-fit:cover"></div><figcaption><b>Prototype</b> · electronics cover, arm and depth camera</figcaption></figure>
+        <figure><div class="frame" style="background:#03080c"><img src="media/sanad-exploded.jpg" loading="lazy" alt="Exploded view of the arm showing the base, printed links, sensor housing and sliding fork" style="width:100%;aspect-ratio:4/3;object-fit:contain"></div><figcaption><b>Exploded view</b> · printed links, FSR housing and sliding fork</figcaption></figure>
+      </div>
+    </div>
+    <div class="pipe" role="figure" aria-label="Feeder robot pipeline showing which stages Khalid built" style="margin-top:32px">
           <ol>
-            <li><span class="what">Voice command <span class="how">User speaks a request</span></span><span class="tag team">Input</span></li>
-            <li><span class="what">Speech to text <span class="how">WhisperX transcription</span></span><span class="tag mine">Mine</span></li>
+            <li><span class="what">Speech to text <span class="how">WhisperX transcribes the user's request</span></span><span class="tag mine">Mine</span></li>
             <li><span class="what">Command extraction <span class="how">Regex parsing into robot actions</span></span><span class="tag mine">Mine</span></li>
-            <li><span class="what">Soft-fruit detection <span class="how">Depth camera → target coordinates</span></span><span class="tag both">With team</span></li>
-            <li><span class="what">Motion planning <span class="how">ROS 2 MoveIt 2</span></span><span class="tag team">Team</span></li>
-            <li><span class="what">Actuation &amp; sensing <span class="how">ESP32 driving MG996R and SG90 servos, FSR readings</span></span><span class="tag mine">Mine</span></li>
-            <li><span class="what">End effector <span class="how">Spring-loaded two-part gripper with FSR 402</span></span><span class="tag mine">Mine</span></li>
+            <li><span class="what">Fruit detection <span class="how">YOLOv8 + depth camera → 3D target coordinates</span></span><span class="tag both">With team</span></li>
+            <li><span class="what">Mouth tracking <span class="how">MediaPipe lip landmarks set the delivery target</span></span><span class="tag team">Team</span></li>
+            <li><span class="what">Motion planning <span class="how">ROS 2 MoveIt 2: inverse kinematics, collision-checked path</span></span><span class="tag team">Team</span></li>
+            <li><span class="what">Actuation &amp; sensing <span class="how">ESP32 driving five servos, FSR readings</span></span><span class="tag mine">Mine</span></li>
+            <li><span class="what">End effector <span class="how">Two-part sliding fork pressing an FSR 402</span></span><span class="tag mine">Mine</span></li>
           </ol>
           <div class="legend"><span class="tag mine">Mine</span> I built it <span class="tag both">With team</span> shared work <span class="tag team">Team</span> teammates</div>
-        </div>
-        <p class="note">The project is not finished yet: FYP II is under way, and photos and a demo video will be added as the build progresses.</p>
-      </div>
     </div>
   </article>
 
@@ -562,7 +574,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
     <div class="sec-head"><h2>Experience</h2><p>Industry</p></div>
     <div class="jobs">
       <div class="job">
-        <div><h3>Engineering Intern</h3><div class="org">Jubaili Bros S.A.L.</div><div class="when">Summer 2026 · 8-week rotation</div></div>
+        <div><h3>Engineering Intern</h3><div class="org">Jubaili Bros S.A.L.</div><div class="when">1 Jun – 24 Jul 2026 · 8-week rotation</div></div>
         <ul>
           <li>Rotated through six departments (solutions, panel assembly, assembly line, design, fabrication and after-sales) across the diesel generating-set life cycle.</li>
           <li>Wired and assembled generator control panels from schematics: DIN-rail devices, Deep Sea controllers, control and power terminations, earth-continuity checks.</li>
