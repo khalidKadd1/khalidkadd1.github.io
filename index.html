@@ -277,9 +277,9 @@ figcaption b { color: var(--ink); font-weight: 500; }
         <ul class="did">
           <li>Designed the two-part sliding-fork end effector in SolidWorks for 3D printing: a square tang slides in the housing and presses an FSR 402, which records the force of each stab.</li>
           <li>Revised the housing after the first print, when a step in the bore kept the fork from pressing the sensor properly.</li>
-          <li>Responsible for actuation and sensing: ESP32 control of the five MG996R and SG90 servos and the FSR 402 force readings.</li>
+          <li>Responsible for actuation and sensing: ESP32 control of the three MG996R and two SG90 servos and the FSR 402 force readings.</li>
           <li>Built the speech-control pipeline: WhisperX turns speech into text, and regular expressions pull out the robot command.</li>
-          <li>Developed the fruit detection with the team, pairing a YOLOv8 model with the depth camera to pass 3D target coordinates to ROS 2 MoveIt 2.</li>
+          <li>Fine-tuned a YOLOv8 fruit detector with the team and paired it with the depth camera to pass 3D target coordinates to ROS 2 MoveIt 2.</li>
         </ul>
         <p class="label">Key numbers</p>
         <table class="specs">
@@ -303,7 +303,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
           <ol>
             <li><span class="what">Speech to text <span class="how">WhisperX transcribes the user's request</span></span><span class="tag mine">Mine</span></li>
             <li><span class="what">Command extraction <span class="how">Regex parsing into robot actions</span></span><span class="tag mine">Mine</span></li>
-            <li><span class="what">Fruit detection <span class="how">YOLOv8 + depth camera → 3D target coordinates</span></span><span class="tag both">With team</span></li>
+            <li><span class="what">Fruit detection <span class="how">Fine-tuned YOLOv8 + depth camera → 3D target coordinates</span></span><span class="tag both">With team</span></li>
             <li><span class="what">Mouth tracking <span class="how">MediaPipe lip landmarks set the delivery target</span></span><span class="tag team">Team</span></li>
             <li><span class="what">Motion planning <span class="how">ROS 2 MoveIt 2: inverse kinematics, collision-checked path</span></span><span class="tag team">Team</span></li>
             <li><span class="what">Actuation &amp; sensing <span class="how">ESP32 driving five servos, FSR readings</span></span><span class="tag mine">Mine</span></li>
